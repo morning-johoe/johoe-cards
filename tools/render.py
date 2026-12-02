@@ -25,6 +25,24 @@ li:before{content:'';position:absolute;left:4px;top:17px;width:9px;height:9px;bo
 .why .e{font-size:24px;line-height:1.4;color:#33463b;margin-top:4px}
 .src{font-size:21px;color:#6b8577;margin-top:10px;text-align:right}
 /* cover */
+.hook{font-size:178px;font-weight:900;line-height:1.02;letter-spacing:-6px;color:#111;margin-top:10px;position:relative;z-index:2}
+.wm{font-size:40px;color:#b9c4bd;font-weight:700;margin-top:18px}
+.burst{position:absolute;right:6px;top:150px;width:540px;height:324px;z-index:3;transform:rotate(-6deg)}
+.burst svg{position:absolute;left:0;top:0}
+.burst span{position:absolute;left:0;right:0;top:122px;text-align:center;font-size:58px;font-weight:900;color:#d2412b;letter-spacing:-2px}
+.mascot{position:absolute;right:40px;bottom:190px;z-index:1}
+.cbottom{position:absolute;left:52px;right:52px;bottom:70px;border-top:4px solid #17301f;padding-top:18px}
+.csub{font-size:46px;font-weight:900;color:#2f6a4c}
+.teaser{font-size:28px;color:#33463b;margin-top:6px}
+.brand{font-size:28px;font-weight:700;color:#3d7a5a;letter-spacing:1px}
+.brand span{font-weight:400;color:#6b8577;margin-left:8px}
+.ctitle{font-size:132px;font-weight:900;line-height:1.08;color:#17301f;margin-top:56px;letter-spacing:-3px}
+.bar{width:120px;height:8px;background:#3d7a5a;border-radius:4px;margin:40px 0 46px}
+.cloud{display:flex;flex-wrap:wrap;gap:18px 16px;align-content:flex-start}
+.kw{display:inline-flex;align-items:center;line-height:1.2;border:3px solid #3d7a5a;border-radius:999px;padding:8px 28px;font-weight:700;color:#1f3d2c;background:#fff;white-space:nowrap}
+.kw.k3{background:#eef6f1;color:#17301f;font-weight:900}
+.kw.k1{border-width:2px;color:#2f6a4c;font-weight:500}
+.csub{margin-top:auto;margin-bottom:24px;font-size:32px;font-weight:700;color:#3d7a5a}
 .cover{justify-content:flex-start}
 .logo{font-size:30px;font-weight:700;color:#3d7a5a;letter-spacing:2px}
 .big{font-size:112px;font-weight:900;color:#17301f;line-height:1.05;margin:18px 0 8px}
@@ -41,10 +59,36 @@ def page(body, n):
     return f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body><div class='page{' cover' if n==1 else ''}'>{body}<div class='foot'><span>@morning_johoe · 아침조회</span><span>{n} / {total}</span></div></div></body></html>"
 
 e = html.escape
-rows = ''.join(f"<div class='row'><span class='s'>{e(c['sector'])}</span><span class='t'>{e(c['title'])}</span></div>" for c in cards)
-cover = (f"<div class='logo'>아침조회 · @morning_johoe</div><div class='big'>아침조회</div>"
-         f"<div class='date'>{date} 뉴스</div><div class='tag'>사회교사가 말아주는 어제의 뉴스 {len(cards)}개, 출석 부릅니다</div>"
-         f"<div class='list'>{rows}</div>")
+MASCOT = """<svg width='520' height='560' viewBox='0 0 520 560' xmlns='http://www.w3.org/2000/svg'>
+<g stroke='#17301f' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'>
+<rect x='40' y='420' width='80' height='110' rx='8' fill='#cfe6d8'/>
+<rect x='150' y='360' width='80' height='170' rx='8' fill='#9cc7ad'/>
+<rect x='260' y='270' width='80' height='260' rx='8' fill='#5f9e7c'/>
+<rect x='370' y='150' width='80' height='380' rx='8' fill='#3d7a5a'/>
+<line x1='20' y1='532' x2='500' y2='532'/>
+<path d='M60 380 L190 310 L300 225 L430 95' fill='none' stroke='#e0533d' stroke-width='12'/>
+<path d='M395 92 L438 88 L432 132' fill='none' stroke='#e0533d' stroke-width='12'/>
+</g>
+<g transform='translate(118 118)' stroke='#17301f' stroke-width='7' stroke-linecap='round'>
+<g fill='none' stroke='#f2b632' stroke-width='10'>
+<line x1='0' y1='-118' x2='0' y2='-92'/><line x1='0' y1='92' x2='0' y2='118'/>
+<line x1='-118' y1='0' x2='-92' y2='0'/><line x1='92' y1='0' x2='118' y2='0'/>
+<line x1='-84' y1='-84' x2='-66' y2='-66'/><line x1='66' y1='-66' x2='84' y2='-84'/>
+<line x1='-84' y1='84' x2='-66' y2='66'/><line x1='66' y1='66' x2='84' y2='84'/></g>
+<circle r='78' fill='#ffd447'/>
+<circle cx='-28' cy='-8' r='20' fill='#fff'/><circle cx='28' cy='-8' r='20' fill='#fff'/>
+<line x1='-8' y1='-8' x2='8' y2='-8'/>
+<circle cx='-26' cy='-6' r='8' fill='#17301f' stroke='none'/><circle cx='30' cy='-6' r='8' fill='#17301f' stroke='none'/>
+<ellipse cx='0' cy='38' rx='26' ry='22' fill='#7a2e1f'/>
+<ellipse cx='0' cy='48' rx='14' ry='9' fill='#ff8a8a' stroke='none'/>
+<ellipse cx='-52' cy='22' rx='12' ry='7' fill='#ff9f80' stroke='none' opacity='.7'/>
+<ellipse cx='52' cy='22' rx='12' ry='7' fill='#ff9f80' stroke='none' opacity='.7'/>
+</g></svg>"""
+hook=''.join(f"<div>{e(x)}</div>" for x in data['hook'])
+cover = (f"<div class='hook'>{hook}</div><div class='wm'>@morning_johoe</div>"
+         f"<div class='burst'><svg viewBox='0 0 500 300' width='540' height='324'><polygon points='250,8 292,62 360,22 368,92 470,70 420,140 492,190 400,200 430,282 340,240 300,296 250,240 200,296 160,240 70,282 100,200 8,190 80,140 30,70 132,92 140,22 208,62' fill='#fff' stroke='#17301f' stroke-width='8' stroke-linejoin='round'/></svg><span>{e(data['burst'])}</span></div>"
+         f"<div class='mascot'>{MASCOT}</div>"
+         f"<div class='cbottom'><div class='csub'>{e(data['cover_sub'])}</div><div class='teaser'>{e(data['teaser'])} →</div></div>")
 pages = [page(cover, 1)]
 for i, pr in enumerate(pairs):
     body = ''
